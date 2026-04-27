@@ -1,0 +1,11 @@
+{
+  "folders": [
+    { "path": "backend", "name": "backend-spring-boot" },
+    { "path": "frontend", "name": "frontend-react" }
+  ],
+  "settings": {
+    "java.configuration.updateBuildConfiguration": "automatic",
+    "terminal.integrated.defaultProfile.windows": "PowerShell",
+    "java.compile.nullAnalysis.mode": "automatic"
+  }
+}

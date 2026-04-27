@@ -1,0 +1,56 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: fleet-control-backend
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/fleet_control}
+    username: ${DB_USERNAME:fleet_user}
+    password: ${DB_PASSWORD:fleet_pass}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${GOOGLE_CLIENT_ID:demo-client-id}
+            client-secret: ${GOOGLE_CLIENT_SECRET:demo-client-secret}
+            scope: openid,profile,email
+
+app:
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://localhost:3000}
+  security:
+    jwt:
+      secret: ${JWT_SECRET:fleet-control-development-secret-key-change-in-production-2026}
+      access-token-minutes: ${JWT_ACCESS_MINUTES:30}
+      refresh-token-days: ${JWT_REFRESH_DAYS:14}
+  integrations:
+    osrm-base-url: ${OSRM_BASE_URL:https://router.project-osrm.org}
+    open-meteo-base-url: ${OPEN_METEO_BASE_URL:https://api.open-meteo.com}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html

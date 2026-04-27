@@ -1,0 +1,64 @@
+@baseUrl = http://localhost:8080/api/v1
+@access = {{login.response.body.accessToken}}
+
+### Login
+# @name login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@fleet.local",
+  "password": "admin123"
+}
+
+### Dashboard
+GET {{baseUrl}}/dashboard
+Authorization: Bearer {{access}}
+
+### Vehicles
+GET {{baseUrl}}/vehicles?size=20
+Authorization: Bearer {{access}}
+
+### Simulate telemetry for vehicle 1
+POST {{baseUrl}}/telematics/simulate/1
+Authorization: Bearer {{access}}
+
+### Latest telemetry
+GET {{baseUrl}}/telematics/vehicles/1/latest
+Authorization: Bearer {{access}}
+
+### Register fuel transaction
+POST {{baseUrl}}/fuel/transactions
+Authorization: Bearer {{access}}
+Content-Type: application/json
+
+{
+  "vehicleId": 1,
+  "liters": 34.5,
+  "amount": 134.55,
+  "stationName": "АЗС тест",
+  "odometerKm": 148900
+}
+
+### Fuel report
+GET {{baseUrl}}/fuel/reports/vehicles/1
+Authorization: Bearer {{access}}
+
+### Plan route
+POST {{baseUrl}}/routes/plan
+Authorization: Bearer {{access}}
+Content-Type: application/json
+
+{
+  "vehicleId": 1,
+  "originAddress": "Минск, пр-т Независимости",
+  "destinationAddress": "Борисов, ул. Гагарина",
+  "originLat": 53.9023,
+  "originLon": 27.5619,
+  "destinationLat": 54.2241,
+  "destinationLon": 28.5110
+}
+
+### Use case catalog
+GET {{baseUrl}}/use-cases
+Authorization: Bearer {{access}}
